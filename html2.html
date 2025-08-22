@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CinemaPrime - Avaliações & Comentários</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      color: #eee;
+      padding: 80px 20px 40px;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background-color: #1f1f1f;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #e50914;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      color: #eee;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+      user-select: none;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e50914;
+      color: white;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #e50914;
+    }
+
+    .movie-list {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .movie-card {
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 10px;
+      display: flex;
+      gap: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .movie-poster {
+      width: 120px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      object-fit: cover;
+      height: 180px;
+      box-shadow: 0 2px 8px rgba(229, 9, 20, 0.7);
+    }
+
+    .movie-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .movie-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #e50914;
+      margin-bottom: 6px;
+      user-select: none;
+    }
+
+    .movie-rating {
+      font-size: 16px;
+      color: #bbb;
+      margin-bottom: 15px;
+    }
+
+    .stars {
+      color: #e5a11a;
+      font-size: 18px;
+      user-select: none;
+    }
+
+    /* Avaliação + comentário */
+    .review-section {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(229,9,20,0.7);
+    }
+
+    .review-section h2 {
+      color: #e50914;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 6px;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      background-color: #222;
+      color: #eee;
+      font-size: 15px;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    button.submit-btn {
+      margin-top: 15px;
+      background-color: #e50914;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    button.submit-btn:hover {
+      background-color: #b00610;
+    }
+
+    /* Comentários */
+    .comments {
+      max-width: 900px;
+      margin: 0 auto;
+      margin-bottom: 80px;
+    }
+
+    .comment {
+      background: #222;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #e50914;
+      user-select: none;
+    }
+
+    .comment-text {
+      font-size: 15px;
+      color: #ddd;
+      white-space: pre-wrap;
+    }
+
+    /* Mensagem de erro */
+    .error-msg {
+      color: #ff4c4c;
+      margin-top: 6px;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    @media (max-width: 600px) {
+      .movie-card {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .movie-poster {
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+      }
+
+      .movie-info {
+        width: 100%;
+        margin-top: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CinemaPrime</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="html1.html">Categorias / Gêneros</a></li>
+      <li><a href="html2.html">Sistema de Avaliação e Comentários</a></li>
+      <li><a href="html3.html">Seção de Novidades e Recomendações Personalizadas</a></li>
+      <li><a href="html4.html">Área de Usuário com Conta e Preferências</a></li>
+    </ul>
+  </nav>
+
+  <h1>Avaliações e Comentários</h1>
+
+  <section class="movie-list" aria-label="Lista de filmes para avaliação">
+
+    <article class="movie-card">
+      <img class="movie-poster" src="https://trecobox.com.br/wp-content/uploads/2023/09/trecobox.com.br-acao-explosiva-novo-dorama-eletrizante-deixou-o-publico-impressionado-dorama.jpg" alt="Poster do filme Ação Explosiva" />
+      <div class="movie-info">
+        <h3 class="movie-title">Ação Explosiva</h3>
+        <div class="movie-rating">
+          <div class="stars">⭐️⭐️⭐️⭐️⭐️</div>
+          <div>Média: 5.0</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="movie-card">
+      <img class="movie-poster" src="https://tse4.mm.bing.net/th/id/OIP.OmfspF7Np03Cto9t7APgLAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Poster do filme Drama Intenso" />
+      <div class="movie-info">
+        <h3 class="movie-title">Drama Intenso</h3>
+        <div class="movie-rating">
+          <div class="stars">⭐️⭐️⭐️⭐️☆</div>
+          <div>Média: 4.0</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="movie-card">
+      <img class="movie-poster" src="https://cinepop.com.br/wp-content/uploads/2025/03/overcompensating7-696x464.jpg" alt="Poster do filme Comédia do Ano" />
+      <div class="movie-info">
+        <h3 class="movie-title">Comédia do Ano</h3>
+        <div class="movie-rating">
+          <div class="stars">⭐️⭐️⭐️☆☆</div>
+          <div>Média: 3.0</div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="review-section" aria-label="Formulário para avaliação e comentário">
+
+    <h2>Deixe sua avaliação</h2>
+
+    <form id="reviewForm" novalidate>
+      <label for="movieSelect">Filme</label>
+      <select id="movieSelect" required>
+        <option value="">Selecione um filme</option>
+        <option value="Ação Explosiva">Ação Explosiva</option>
+        <option value="Drama Intenso">Drama Intenso</option>
+        <option value="Comédia do Ano">Comédia do Ano</option>
+      </select>
+
+      <label for="ratingSelect">Avaliação</label>
+      <select id="ratingSelect" required>
+        <option value="">Selecione a nota</option>
+        <option value="5">5 estrelas</option>
+        <option value="4">4 estrelas</option>
+        <option value="3">3 estrelas</option>
+        <option value="2">2 estrelas</option>
+        <option value="1">1 estrela</option>
+      </select>
+
+      <label for="commentTextarea">Comentário</label>
+      <textarea id="commentTextarea" placeholder="Escreva seu comentário aqui..." required></textarea>
+
+      <button type="submit" class="submit-btn">Enviar Avaliação</button>
+
+      <p id="errorMsg" class="error-msg" role="alert" aria-live="assertive" style="display:none;"></p>
+    </form>
+
+  </section>
+
+  <section class="comments" aria-label="Comentários dos usuários">
+    <h2 style="color:#e50914; margin-bottom:15px; text-align:center;">Comentários Recentes</h2>
+
+    <div id="commentsList">
+      <div class="comment">
+        <div class="comment-header">Usuário Anônimo <span>⭐️⭐️⭐️⭐️⭐️</span></div>
+        <div class="comment-text">Ação Explosiva é simplesmente eletrizante! Adorei as cenas de ação.</div>
+      </div>
+      <div class="comment">
+        <div class="comment-header">Maria <span>⭐️⭐️⭐️⭐️☆</span></div>
+        <div class="comment-text">Drama Intenso me fez chorar. Excelente atuação dos personagens.</div>
+      </div>
+      <div class="comment">
+        <div class="comment-header">João <span>⭐️⭐️⭐️☆☆</span></div>
+        <div class="comment-text">Comédia do Ano é leve e divertida, perfeita para um dia de descanso.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    const form = document.getElementById('reviewForm');
+    const movieSelect = document.getElementById('movieSelect');
+    const ratingSelect = document.getElementById
+
+    

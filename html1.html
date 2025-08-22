@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CinemaPrime - Categorias / Gêneros</title>
+  <style>
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #121212;
+      color: #eee;
+      padding-top: 70px; /* espaço para nav fixa */
+      min-height: 100vh;
+    }
+
+    /* Nav fixa no topo */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #1f1f1f;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      height: 60px;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 22px;
+      color: #e50914;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li {
+      display: inline;
+    }
+
+    nav ul li a {
+      color: #eee;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e50914;
+      color: white;
+    }
+
+    /* Título principal */
+    h1 {
+      color: #e50914;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    /* Gêneros */
+    .genres {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+    .genres button {
+      background-color: #222;
+      border: none;
+      padding: 10px 18px;
+      color: #eee;
+      font-weight: 600;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      user-select: none;
+    }
+    .genres button:hover,
+    .genres button.active {
+      background-color: #e50914;
+      color: white;
+    }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .filters label {
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+      color: #bbb;
+      font-weight: 600;
+      min-width: 120px;
+    }
+    .filters select {
+      margin-top: 5px;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+      background-color: #222;
+      color: #eee;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Grid de filmes */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto 50px auto;
+    }
+    .movie-card {
+      background-color: #1f1f1f;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .movie-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(229, 9, 20, 0.6);
+    }
+    .movie-card img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+    .movie-info {
+      padding: 12px 14px;
+    }
+    .movie-title {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: #e50914;
+    }
+    .movie-rating {
+      font-size: 14px;
+      color: #bbb;
+    }
+
+    /* Responsividade */
+    @media (max-width: 600px) {
+      .filters {
+        flex-direction: column;
+        align-items: center;
+      }
+      .filters label {
+        min-width: auto;
+        width: 100%;
+      }
+      nav {
+        padding: 0 15px;
+      }
+      nav ul {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CinemaPrime</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="html1.html">Categorias / Gêneros</a></li>
+      <li><a href="html2.html">Sistema de Avaliação e Comentários</a></li>
+      <li><a href="html3.html">Seção de Novidades e Recomendações Personalizadas</a></li>
+      <li><a href="html4.html">Área de Usuário com Conta e Preferências</a></li>
+    </ul>
+  </nav>
+
+  <h1>Categorias & Gêneros</h1>
+
+  <!-- Gêneros -->
+  <div class="genres" id="genreButtons">
+    <button class="active" data-genre="all">Todos</button>
+    <button data-genre="acao">Ação</button>
+    <button data-genre="drama">Drama</button>
+    <button data-genre="comedia">Comédia</button>
+    <button data-genre="suspense">Suspense</button>
+    <button data-genre="terror">Terror</button>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters">
+    <label>
+      Ano
+      <select id="filterYear">
+        <option value="all">Todos</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+      </select>
+    </label>
+    <label>
+      Avaliação
+      <select id="filterRating">
+        <option value="all">Todos</option>
+        <option value="5">5 estrelas</option>
+        <option value="4">4 estrelas ou mais</option>
+        <option value="3">3 estrelas ou mais</option>
+      </select>
+    </label>
+    <label>
+      Idioma
+      <select id="filterLanguage">
+        <option value="all">Todos</option>
+        <option value="portugues">Português</option>
+        <option value="ingles">Inglês</option>
+        <option value="espanhol">Espanhol</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Grid de filmes -->
+  <div class="movie-grid" id="movieGrid">
+
+    <div class="movie-card" data-genre="acao" data-year="2024" data-rating="5" data-language="ingles">
+      <img src="https://trecobox.com.br/wp-content/uploads/2023/09/trecobox.com.br-acao-explosiva-novo-dorama-eletrizante-deixou-o-publico-impressionado-dorama.jpg" alt="Ação Explosiva" />
+      <div class="movie-info">
+        <h3 class="movie-title">Ação Explosiva</h3>
+        <div class="movie-rating">⭐ 5.0</div>
+      </div>
+    </div>
+
+    <div class="movie-card" data-genre="drama" data-year="2023" data-rating="4" data-language="portugues">
+      <img src="https://guiadanetflix.com.br/wp-content/uploads/2023/05/acao-intensa-dorama-netflix-retaliacao-gn-1-1024x576.jpg" alt="Drama Intenso" />
+      <div class="movie-info">
+        <h3 class="movie-title">Drama Intenso</h3>
+        <div class="movie-rating">⭐ 4.0</div>
+      </div>
+    </div>
+
+    <div class="movie-card" data-genre="suspense" data-year="2022" data-rating="4" data-language="ingles">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.luZrhltFdZWzayCvGZib8wHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Suspense Mortal" />
+      <div class="movie-info">
+        <h3 class="movie-title">Suspense Mortal</h3>
+        <div class="movie-rating">⭐ 4.0</div>
+      </div>
+    </div>
+
+    <div class="movie-card" data-genre="comedia" data-year="2021" data-rating="3" data-language="espanhol">
+      <img src="https://s2-oglobo.glbimg.com/vUEO3ZG8vZ6oVPcoxFbP8fe7pcE=/0x0:1194x892/888x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2024/V/B/IQ7VRCRdit0gfbHHdodg/filme.jfif" alt="Comédia do Ano" />
+      <div class="movie-info">
+        <h3 class="movie-title">Comédia do Ano</h3>
+        <div class="movie-rating">⭐ 3.0</div>
+      </div>
+    </div>
+
+    <div class="movie-card" data-genre="terror" data-year="2025" data-rating="5" data-language="ingles">
+      <img src="https://segredosdomundo.r7.com/wp-content/uploads/2019/10/filmes-de-terror-mais-assustadores-de-todos-os-tempos-confira-a-lista-22-1024x683.jpg" alt="Terror Assustador" />
+      <div class="movie-info">
+        <h3 class="movie-title">Terror Assustador</h3>
+        <div class="movie-rating">⭐ 5.0</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Seletores
+    const genreButtons = document.querySelectorAll('.genres button');
+    const filterYear = document.getElementById('filterYear');
+    const filterRating = document.getElementById('filterRating');
+    const filterLanguage = document.getElementById('filterLanguage');
+    const movieGrid = document.getElementById('movieGrid');
+    const movies = movieGrid.querySelectorAll('.movie-card');
+
+    // Estado atual dos filtros
+    let currentGenre = 'all';
+    let currentYear = 'all';
+    let currentRating = 'all';
+    let currentLanguage = 'all';
+
+    // Atualiza visual do botão ativo de gênero
+    function setActiveGenreButton(selectedGenre) {
+      genreButtons.forEach(btn => {
+        if (btn.dataset.genre === selectedGenre) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // Função para filtrar filmes
+    function filterMovies() {
+      movies.forEach(movie => {
+        const genre = movie.dataset.genre;
+        const year = movie.dataset.year;
+        const rating = parseFloat(movie.dataset.rating);
+        const language = movie.dataset.language;
+
+        // Verifica filtro gênero
+        const genreMatch = currentGenre === 'all' || genre === currentGenre;
+
+        // Verifica filtro ano
+        const yearMatch = currentYear === 'all' || year === currentYear;
+
+        // Verifica filtro rating
+        let ratingMatch = true;
+        if (currentRating !== 'all') {
+          const minRating = parseFloat(currentRating);
+          ratingMatch = rating >= minRating;
+        }
+
+        // Verifica filtro idioma
+        const languageMatch = currentLanguage === 'all' || language === currentLanguage;
+
+        // Se todas as condições são verdadeiras, mostra o filme, senão esconde
+        if (genreMatch && yearMatch && ratingMatch && languageMatch) {
+          movie.style.display = 'block';
+        } else {
+          movie.style.display = 'none';
+        }
+      });
+    }
+
+    // Eventos para botões de gênero
+    genreButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        currentGenre = button.dataset.genre;
+        setActiveGenreButton(currentGenre);
+        filterMovies();
+      });
+    });
+
+    // Eventos para selects de filtros
+    filterYear.addEventListener('change', (e) => {
+      currentYear = e.target.value;
+      filterMovies();
+    });
+
+    filterRating.addEventListener('change', (e) => {
+      currentRating = e.target.value;
+      filterMovies();
+    });
+
+    filterLanguage.addEventListener('change', (e) => {
+      currentLanguage = e.target.value;
+      filterMovies();
+    });
+
+    // Inicializa filtros
+    filterMovies();
+  </script>
+
+</body>
+</html>

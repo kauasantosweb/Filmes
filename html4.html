@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CinemaPrime - Área do Usuário</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      color: #eee;
+      padding: 80px 20px 40px;
+      min-height: 100vh;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #1f1f1f;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #e50914;
+      user-select: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: #eee;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e50914;
+      color: white;
+    }
+
+    h1 {
+      color: #e50914;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    section {
+      background: #1f1f1f;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(229, 9, 20, 0.6);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #e50914;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: none;
+      background-color: #292929;
+      color: #eee;
+    }
+
+    .playlist {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #292929;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #e50914;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 12px;
+    }
+
+    button:hover {
+      background-color: #b00610;
+    }
+
+    .settings-group {
+      margin-bottom: 20px;
+    }
+
+    /* Light theme */
+    body.light {
+      background-color: #f5f5f5;
+      color: #222;
+    }
+
+    body.light nav {
+      background-color: #fff;
+    }
+
+    body.light nav .logo {
+      color: #e50914;
+    }
+
+    body.light nav ul li a {
+      color: #333;
+    }
+
+    body.light section {
+      background-color: #ffffff;
+      color: #111;
+    }
+
+    body.light input,
+    body.light select {
+      background-color: #f0f0f0;
+      color: #111;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #777;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CinemaPrime</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="html1.html">Categorias / Gêneros</a></li>
+      <li><a href="html2.html">Sistema de Avaliação e Comentários</a></li>
+      <li><a href="html3.html">Seção de Novidades e Recomendações Personalizadas</a></li>
+      <li><a href="html4.html">Área de Usuário com Conta e Preferências</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Área do Usuário</h1>
+
+    <!-- Login / Registro -->
+    <section>
+      <h2>Login / Registro</h2>
+      <form id="loginForm">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" required placeholder="seu@email.com" />
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" required placeholder="••••••" />
+
+        <button type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <!-- Playlists e Favoritos -->
+    <section>
+      <h2>Minhas Listas</h2>
+
+      <div class="playlist">
+        <span>🎬 Favoritos</span>
+        <button onclick="copiarLink('https://cinemaprime.com.br/playlist/favoritos')">Compartilhar</button>
+      </div>
+
+      <div class="playlist">
+        <span>💥 Ação 2025</span>
+        <button onclick="copiarLink('https://cinemaprime.com.br/playlist/acao2025')">Compartilhar</button>
+      </div>
+
+      <div class="playlist">
+        <span>🎭 Filmes para chorar</span>
+        <button onclick="copiarLink('https://cinemaprime.com.br/playlist/drama')">Compartilhar</button>
+      </div>
+    </section>
+
+    <!-- Configurações -->
+    <section>
+      <h2>Preferências do Usuário</h2>
+
+      <div class="settings-group">
+        <label for="idioma">Idioma</label>
+        <select id="idioma">
+          <option value="pt">Português</option>
+          <option value="en">Inglês</option>
+          <option value="es">Espanhol</option>
+        </select>
+      </div>
+
+      <div class="settings-group">
+        <label for="tema">Tema</label>
+        <select id="tema">
+          <option value="escuro" selected>Escuro</option>
+          <option value="claro">Claro</option>
+        </select>
+      </div>
+
+      <div class="settings-group">
+        <label for="notificacoes">Notificações</label>
+        <select id="notificacoes">
+          <option value="ativado">Ativado</option>
+          <option value="desativado">Desativado</option>
+        </select>
+      </div>
+
+      <button onclick="salvarPreferencias()">Salvar Preferências</button>
+    </section>
+  </div>
+
+  <footer>&copy; 2025 CinemaPrime - Sua experiência personalizada de cinema.</footer>
+
+  <script>
+    // Tema
+    const temaSelect = document.getElementById('tema');
+    temaSelect.addEventListener('change', () => {
+      document.body.classList.toggle('light', temaSelect.value === 'claro');
+    });
+
+    // Copiar link da playlist
+    function copiarLink(link) {
+      navigator.clipboard.writeText(link).then(() => {
+        alert('Link copiado: ' + link);
+      });
+    }
+
+    // Preferências (simulado)
+    function salvarPreferencias() {
+      const idioma = document.getElementById('idioma').value;
+      const notificacoes = document.getElementById('notificacoes').value;
+      const tema = temaSelect.value;
+
+      alert(`Preferências salvas:\nIdioma: ${idioma}\nTema: ${tema}\nNotificações: ${notificacoes}`);
+    }
+  </script>
+
+</body>
+</html>

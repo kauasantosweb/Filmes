@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CinemaPrime - Novidades e Recomendações</title>
+  <style>
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      color: #eee;
+      padding: 80px 20px 40px;
+      min-height: 100vh;
+      line-height: 1.4;
+    }
+
+    /* Nav fixo */
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      height: 60px;
+      background-color: #1f1f1f;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      color: #e50914;
+      font-weight: 700;
+      font-size: 24px;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      color: #eee;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+      user-select: none;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #e50914;
+      color: white;
+    }
+
+    h1, h2 {
+      color: #e50914;
+      margin-bottom: 20px;
+      user-select: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Grid para lançamentos e populares */
+    .movie-sections {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    section {
+      background: #1f1f1f;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(229,9,20,0.6);
+      flex: 1 1 400px;
+      min-width: 280px;
+    }
+
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(120px,1fr));
+      gap: 15px;
+    }
+
+    .movie-card {
+      background-color: #292929;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(229,9,20,0.7);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .movie-card:hover {
+      transform: scale(1.05);
+    }
+
+    .movie-card img {
+      width: 100%;
+      display: block;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .movie-info {
+      padding: 10px;
+      color: #eee;
+      font-weight: 600;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    /* Recomendações */
+    .recommendation-section {
+      background: #1f1f1f;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(229,9,20,0.6);
+      max-width: 1100px;
+      margin: 0 auto 50px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      user-select: none;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background-color: #292929;
+      color: #eee;
+      font-size: 16px;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .recommendations-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+      gap: 18px;
+    }
+
+    /* Notícias e trailers */
+    .news-section {
+      background: #1f1f1f;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(229,9,20,0.6);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .news-article {
+      margin-bottom: 20px;
+      border-bottom: 1px solid #3a3a3a;
+      padding-bottom: 12px;
+    }
+
+    .news-article:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .news-title {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: #e50914;
+      user-select: none;
+    }
+
+    .news-desc {
+      font-size: 14px;
+      color: #ccc;
+      user-select: none;
+      margin-bottom: 6px;
+    }
+
+    .news-link {
+      font-size: 14px;
+      color: #e50914;
+      text-decoration: none;
+      user-select: none;
+    }
+    .news-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Trailer embutido responsivo */
+    .trailer-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(229,9,20,0.6);
+    }
+    .trailer-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 12px;
+    }
+
+    /* Rodapé simples */
+    footer {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      margin-top: 60px;
+      user-select: none;
+    }
+
+    /* Media queries */
+    @media (max-width: 700px) {
+      .movie-sections {
+        flex-direction: column;
+      }
+      section {
+        max-width: 100%;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CinemaPrime</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="html1.html">Categorias / Gêneros</a></li>
+        <li><a href="html2.html">Sistema de Avaliação e Comentários</a></li>
+        <li><a href="html3.html">Seção de Novidades e Recomendações Personalizadas</a></li>
+        <li><a href="html4.html">Área de Usuário com Conta e Preferências</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Novidades e Recomendações Personalizadas</h1>
+
+    <div class="movie-sections" aria-label="Seções de lançamentos e filmes populares">
+
+      <section aria-labelledby="lancamentos-title">
+        <h2 id="lancamentos-title">Lançamentos</h2>
+        <div class="movies-grid" id="lancamentos">
+          <!-- Filmes de lançamento -->
+          <div class="movie-card" tabindex="0" title="Filme: O Resgate Final">
+            <img src="https://image.tmdb.org/t/p/w300_and_h450_bestv2/8WUVHemHFH2ZIP6NWkwlHWsyrEL.jpg" alt="Poster do filme O Resgate Final" />
+            <div class="movie-info">O Resgate Final</div>
+          </div>
+          <div class="movie-card" tabindex="0" title="Filme: Corações em Fúria">
+            <img src="img/OIP.jpg" alt="Poster do filme Corações em Fúria" />
+            <div class="movie-info">Corações em Fúria</div>
+          </div>
+          <div class="movie-card" tabindex="0" title="Filme: Universo Paralelo">
+            <img src="https://image.tmdb.org/t/p/w300_and_h450_bestv2/6KErczPBROQty7QoIsaa6wJYXZi.jpg" alt="Poster do filme Universo Paralelo" />
+            <div class="movie-info">Universo Paralelo</div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="populares-title">
+        <h2 id="populares-title">Filmes Populares</h2>
+        <div class="movies-grid" id="populares">
+          <!-- Filmes populares -->
+          <div class="movie-card" tabindex="0" title="Filme: Fuga Implacável">
+            <img src="img/R.jpg" alt="Poster do filme Fuga Implacável" />
+            <div class="movie-info">Fuga Implacável</div>
+          </div>
+          <div class="movie-card" tabindex="0" title="Filme: Memórias do Amanhã">
+            <img src="img/oioi.png" alt="Poster do filme Fuga Implacável" />
+            <div class="movie-info">Memórias do Amanhã</div>
+          </div>
+          <div class="movie-card" tabindex="0" title="Filme: Caçada Selvagem">
+            <img src="img/ca.jpg" alt="Poster do filme Caçada Selvagem" />
+            <div class="movie-info">Caçada Selvagem</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="recommendation-section" aria-label="Seção de recomendações personalizadas">
+      <h2>Recomendações para você</h2>
+      <label for="genreSelect">Escolha seu gênero favorito:</label>
+      <select id="genreSelect" aria-describedby="genreHelp">
+        <option value="">-- Selecione um gênero --</option>
+        <option value="acao">Ação</option>
+        <option value="drama">Drama</option>
+        <option value="comedia">Comédia</option>
+        <option value="suspense">Suspense</option>
+        <option value="fantasia">Fantasia</option>
+      </select>
+      <div id="recommendations" class="recommendations-list" aria-live="polite" aria-atomic="true">
+        <!-- Recomendações vão aparecer aqui -->
+      </div>
+    </section>
+
+    <section class="news-section" aria-label="Notícias, trailers e artigos sobre cinema">
+      <h2>Notícias e Trailers</h2>
+
+      <article class="news-article">
+        <h3 class="news-title">Novo trailer de "O Resgate Final" impressiona fãs</h3>
+        <p class="news-desc">Assista ao trailer oficial do próximo filme de ação que promete conquistar as telonas.</p>
+        <a class="news-link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">Ver trailer</a>
+        <div class="trailer-wrapper" style="margin-top:10px;">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/GMKKq_bYd0E?si=l-xUiynSIxWxmW01" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </article>
+
+      <article class="news-article">
+        <h3 class="news-title">Entrevista exclusiva com o diretor de "Corações em Fúria"</h3>
+        <p class="news-desc">Confira os detalhes sobre a produção e o que esperar do novo lançamento.</p>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/lB2SHGlqqik?si=bjbWYqbE9WYwJhm5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </article>
+
+      <article class="news-article">
+        <h3 class="news-title">5 filmes de fantasia que você precisa assistir</h3>
+        <p class="news-desc">Uma lista especial com os melhores filmes de fantasia lançados recentemente.</p>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/qU5E0lHox38?si=GxsMIeMAuQYCiToI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </article>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2025 CinemaPrime - Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const recommendationsData = {
+      acao: [
+        {title: 'Fuga Implacável', img: 'https://th.bing.com/th/id/R.40e0903afe1e458ef73c6a6842e40afa?rik=Sf1Yz4m%2f1pWTSg&riu=http%3a%2f%2fbr.web.img3.acsta.net%2fc_300_300%2fmedias%2fnmedia%2f18%2f90%2f16%2f50%2f20083801.jpg&ehk=1R2oJpePuGeD%2fXUNxQtapyfLsku%2bhQlDmbkyepWYJpY%3d&risl=&pid=ImgRaw&r=0'},
+        {title: 'O Resgate Final', img: 'https://images-na.ssl-images-amazon.com/images/S/pv-target-images/9edc280d0517482a862e27ff923564c5fd672a439d0585ece5a1863035b3d0a3._RI_TTW_.jpg'},
+        {title: 'Caçada Selvagem', img: 'https://tse3.mm.bing.net/th/id/OIP.zHDUEr1NbF7Ees4HYFEL7wHaDt?rs=1&pid=ImgDetMain&o=7&rm=3'},
+      ],
+      drama: [
+        {title: 'Memórias do Amanhã', img: 'https://i.ytimg.com/vi/4OJp0pH_2Ks/hq2.jpg?sqp=-oaymwEoCOADEOgC8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYciA-KDIwDw==&rs=AOn4CLBE9DtH7S6CLLzsoCPzqNpSeoOLuws'},
+        {title: 'Corações em Fúria', img: 'https://tse2.mm.bing.net/th/id/OIP.3E5yK3TnC3pMZPVNcgalRQAAAA?rs=1&pid=ImgDetMain&o=7&rm=3'},
+        {title: 'Universo Paralelo', img: 'https://th.bing.com/th/id/OIP.XnDrbWqWu_BMNIcKlYJtKwHaEK?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3'},
+      ],
+      comedia: [
+        {title: 'Risos Soltos', img: 'https://i.ytimg.com/vi/g-7ZWFXqePQ/maxresdefault.jpg'},
+        {title: 'Comédia do Ano', img: 'https://cinepop.com.br/wp-content/uploads/2025/03/overcompensating7-696x464.jpg'},
+        {title: 'Aventura Cômica', img: 'https://tse4.mm.bing.net/th/id/OIP.V89Yd5ECUzxUSMK7HKrJSAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3'},
+      ],
+      suspense: [
+        {title: 'Noite de Mistério', img: 'https://th.bing.com/th/id/OIP.Io_rzu1mtypPMn--tPXTIAHaES?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3'},
+        {title: 'Segredos Ocultos', img: 'https://tse1.mm.bing.net/th/id/OIP.KnnQ1hTUaNbnBQ4NAa219AHaEK?rs=1&pid=ImgDetMain&o=7&rm=3'},
+        {title: 'Olhos na Escuridão', img: 'https://tse4.mm.bing.net/th/id/OIP.zQIxLU3ocvPhF2ta0ORIRAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3'},
+      ],
+      fantasia: [
+        {title: 'Reinos Encantados', img: 'https://blog.coleco.com.br/wp-content/uploads/2024/05/Um-Reino-Encantado-As-Princesas-Disney-e-Suas-Historias-Unicas-conheca-todas-elas.webp'},
+        {title: 'Mundo Mágico', img: 'https://tse3.mm.bing.net/th/id/OIP.mW5JpuuN6S1hyIwBOJtzhQHaKX?rs=1&pid=ImgDetMain&o=7&rm=3'},
+        {title: 'A Lenda do Dragão', img: 'https://th.bing.com/th/id/OIP.F4GgToys31HyrCoJdFMwHwHaEK?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3'},
+      ],
+    };
+
+    const genreSelect = document.getElementById('genreSelect');
+    const recommendationsDiv = document.getElementById('recommendations');
+
+    genreSelect.addEventListener('change', () => {
+      const genre = genreSelect.value;
+      recommendationsDiv.innerHTML = '';
+
+      if (!genre || !recommendationsData[genre]) {
+        recommendationsDiv.innerHTML = '<p style="color:#aaa;">Selecione um gênero para ver recomendações personalizadas.</p>';
+        return;
+      }
+
+      recommendationsData[genre].forEach(movie => {
+        const card = document.createElement('div');
+        card.className = 'movie-card';
+        card.tabIndex = 0;
+        card.title = `Filme recomendado: ${movie.title}`;
+
+        const img = document.createElement('img');
+        img.src = movie.img;
+        img.alt = `Poster do filme ${movie.title}`;
+
+        const info = document.createElement('div');
+        info.className = 'movie-info';
+        info.textContent = movie.title;
+
+        card.appendChild(img);
+        card.appendChild(info);
+        recommendationsDiv.appendChild(card);
+      });
+    });
+
+    // Inicializa mensagem padrão
+    recommendationsDiv.innerHTML = '<p style="color:#aaa;">Selecione um gênero para ver recomendações personalizadas.</p>';
+  </script>
+
+</body>
+</html>

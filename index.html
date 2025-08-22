@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CinemaPrime - Filmes e Séries</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #141414;
+      color: #fff;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid #222;
+    }
+
+    header h1 {
+      color: #e50914;
+      font-size: 28px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #e50914;
+    }
+
+    .banner {
+      margin-top: 80px;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(20, 20, 20, 0.2)), url('https://via.placeholder.com/1200x500?text=CinemaPrime+Banner') no-repeat center/cover;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 60px;
+    }
+
+    .banner h2 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .banner p {
+      font-size: 20px;
+      color: #ddd;
+    }
+
+    .section {
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section h2 {
+      font-size: 32px;
+      margin-bottom: 30px;
+      border-left: 5px solid #e50914;
+      padding-left: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background-color: #1c1c1c;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .card-content p {
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    footer {
+      background-color: #000;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #777;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .banner {
+        padding: 30px;
+        text-align: center;
+      }
+
+      .banner h2 {
+        font-size: 32px;
+      }
+
+      .banner p {
+        font-size: 16px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CinemaPrime</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="html1.html">Categorias / Gêneros</a></li>
+        <li><a href="html2.html">Sistema de Avaliação e Comentários</a></li>
+        <li><a href="html3.html">Seção de Novidades e Recomendações Personalizadas</a></li>
+        <li><a href="html4.html">Área de Usuário com Conta e Preferências</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <h2>Explore os Melhores Filmes</h2>
+    <p>Filmes, séries e emoções para todos os gostos.</p>
+  </section>
+
+  <section class="section">
+    <h2>Destaques da Semana</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://cdn.mos.cms.futurecdn.net/cc7b9fcbb8fc74fb67bd17d8babe8bc3.jpg" alt="Ação Explosiva">
+        <div class="card-content">
+          <h3>Ação Explosiva</h3>
+          <p>Missões perigosas, perseguições e explosões.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/91MYhs4PTFL._UF894%2C1000_QL80_.jpg" alt="Drama Intenso">
+        <div class="card-content">
+          <h3>Drama Intenso</h3>
+          <p>Uma história real que vai tocar seu coração.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.luZrhltFdZWzayCvGZib8wHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Suspense Mortal">
+        <div class="card-content">
+          <h3>Suspense Mortal</h3>
+          <p>Prepare-se para reviravoltas surpreendentes.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.9h1sQePEvC7Oc-JrJr5nygHaDx?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Comédia do Ano">
+        <div class="card-content">
+          <h3>Comédia do Ano</h3>
+          <p>Risadas garantidas do começo ao fim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 CinemaPrime - Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>
